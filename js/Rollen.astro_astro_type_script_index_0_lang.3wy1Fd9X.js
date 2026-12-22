@@ -1,0 +1,1 @@
+import{t as e}from"./tabs.CgQzWbU0.js";var t=document.querySelector(`.rollen-feld`),n=e(t,(e,n)=>{t.dataset.rolle=String(e),n.forEach((t,n)=>t.classList.toggle(`an`,n===e))});t.querySelectorAll(`.zeile`).forEach(e=>e.addEventListener(`click`,()=>n(Number(e.dataset.r))));

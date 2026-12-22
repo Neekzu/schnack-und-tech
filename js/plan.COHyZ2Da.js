@@ -1,0 +1,14 @@
+import{r as e,t}from"./offen.CMe4AoQN.js";var n=e=>e.length<2?e.join(``):`${e.slice(0,-1).join(`, `)} und ${e.at(-1)}`,r=t=>n(t.map(t=>e(t).zu));function i(e){let t=[];for(let n=8,r=0;r<e;n*=2)t.push(r=Math.min(e,r+n));return t}function a(n,r){let{tool:a,huerde:o,n:s}=r,c=n.huerden.find(e=>e.id===o),l=i(s),u=c.folge.map(e=>{let t=n.bausteine[e],r=t[a];return e===`ausrollen`?l.length===1?{id:e,titel:`Ein Dienstag für alle`,text:`Bei ${s} Leuten braucht es keine Wellen, nur einen Tisch und Zeit für Fragen. ${r}`}:{id:e,titel:`Dienstags, in ${l.length} Wellen`,text:`Los geht es mit 8 Leuten, nach ${l.length} Dienstagen sind alle ${s.toLocaleString(`de-DE`)} dabei. ${r}`}:{id:e,titel:t.titel,text:r}}),d=n.passt[o],f=s<15&&d.id===`rollout`?{...n.passt.warum,grund:n.klein}:s>500?{...d,grund:`${d.grund} ${n.gross}`}:d,p=a===`offen`?[...r.wahl].sort((t,n)=>e(t).aufwand-e(n).aufwand).map(t=>e(t)):[],m=p.length>1?`Nacheinander, das Leichte zuerst: ${p.map(e=>e.zu).join(`, dann `)}.`:p.length?`${p[0].zu} statt ${p[0].von.replace(/, (?=[^,]*$)/,` oder `)}. ${p[0].stolper}`:``,h=t.find(e=>e.id===r.betrieb);return{kern:c.kern,schritte:u,wellen:l,passt:f,folge:p,reihe:m,betrieb:[`offen`,`ticket`,`ki`].includes(a)?{name:h.name,satz:h.satz}:null}}function o(e,t){let n=e.tools.find(e=>e.id===t.tool);return t.tool!==`offen`||!t.wahl.length?t.huerde===`ungenutzt`?n.da:n.neu:t.huerde===`ungenutzt`?`${r(t.wahl)} ${t.wahl.length>1?`laufen`:`läuft`} bei uns schon`:`wir wechseln zu ${r(t.wahl)}`}function s(e,t){let n=e.huerden.find(e=>e.id===t.huerde),r=a(e,t);return`Moin Christian,
+
+${o(e,t)}. Betroffen sind rund ${t.n.toLocaleString(`de-DE`)} Leute. ${n.mail}
+
+Der Schnellcheck schlägt diese Reihenfolge vor:
+${r.schritte.map((e,t)=>`${t+1}. ${e.titel}`).join(`
+`)}
+${r.betrieb?`\nBetrieb: ${r.betrieb.name}.`:``}
+Passendes Format laut Schnellcheck: ${r.passt.name} (${r.passt.dauer}).
+
+Passt das für uns, und was würden Sie anders machen? Ein Termin für rund 30 Minuten wäre gut, gern an einem Dienstag.
+
+Viele Grüße`}var c=(e,t,n)=>`mailto:${e}?subject=${encodeURIComponent(t)}&body=${encodeURIComponent(n.replace(/\n/g,`\r
+`))}`;function l(e,t,n,r){let i=e*t*5*n/60,a=i*r/100;return{fach:i,it:a,summe:i+a,arbeitswochen:(i+a)/40}}var u=e=>Math.round(e).toLocaleString(`de-DE`);function d(e){let t=e=>e.toLocaleString(`de-DE`,{maximumFractionDigits:1});return e<.95?`Weniger als eine Arbeitswoche einer Person.`:e>52?`So viel wie ${t(e/52)} Jahre Arbeit einer Person, ohne Urlaub.`:`So viel wie ${t(e)} ${t(e)===`1`?`Arbeitswoche`:`Arbeitswochen`} einer Person.`}export{l as a,a as i,s as n,o,c as r,u as s,d as t};
