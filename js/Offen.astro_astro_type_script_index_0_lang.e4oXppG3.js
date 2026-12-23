@@ -1,0 +1,1 @@
+import{t as e}from"./nadel.DcXtytzV.js";var t=document.getElementById(`offen`),n=[...t.querySelectorAll(`.scheibe b`)],r=e=>n.forEach((t,n)=>t.classList.toggle(`an`,n===e)),i=e(t.querySelector(`.rose`),r,r),a=e=>{let t=e.target.closest(`[data-i]`);t&&(r(+t.dataset.i),i.auf(+t.dataset.i))};t.addEventListener(`pointerover`,a,{passive:!0}),t.addEventListener(`focusin`,a);
